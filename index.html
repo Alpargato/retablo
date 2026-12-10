@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editor gratuito de juegos RPG en el navegador: taller de personajes por capas con esqueleto, animaciones según el arma y exportación a Phaser, RPG Maker y Godot.">
+  <meta name="theme-color" content="#120f1a">
+  <title>RETABLO — editor de juegos RPG gratuito</title>
+  <link rel="canonical" href="https://rawproyect.xyz/retablo/">
+  <link rel="alternate" hreflang="es" href="https://rawproyect.xyz/retablo/">
+  <link rel="alternate" hreflang="en" href="https://rawproyect.xyz/retablo/">
+  <link rel="alternate" hreflang="x-default" href="https://rawproyect.xyz/retablo/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="RETABLO — editor de juegos RPG gratuito">
+  <meta property="og:description" content="Editor gratuito de juegos RPG en el navegador: taller de personajes por capas con esqueleto, animaciones según el arma y exportación a Phaser, RPG Maker y Godot.">
+  <meta property="og:url" content="https://rawproyect.xyz/retablo/">
+  <meta property="og:image" content="https://rawproyect.xyz/retablo/assets/retablo-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RETABLO — editor de juegos RPG gratuito">
+  <meta name="twitter:description" content="Editor gratuito de juegos RPG en el navegador: taller de personajes por capas con esqueleto, animaciones según el arma y exportación a Phaser, RPG Maker y Godot.">
+  <meta name="twitter:image" content="https://rawproyect.xyz/retablo/assets/retablo-og.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <section id="bienvenida" class="bienvenida" aria-label="RETABLO">
+    <div class="bienvenida-tarjeta">
+      <img src="assets/retablo-logo.svg" alt="">
+      <h1>RETABLO</h1>
+      <p data-i18n="Editor de juegos RPG">Editor de juegos RPG</p>
+      <div class="bienvenida-acciones">
+        <button id="bvNuevo" type="button" data-i18n="Proyecto nuevo">Proyecto nuevo</button>
+        <button id="bvAbrir" type="button" data-i18n="Abrir proyecto">Abrir proyecto</button>
+        <button id="bvEjemplos" type="button" data-i18n="Ejemplos">Ejemplos</button>
+      </div>
+      <div id="recientes" class="recientes"></div>
+      <small data-i18n="Todo se queda en tu ordenador: sin cuenta y sin servidores.">Todo se queda en tu ordenador: sin cuenta y sin servidores.</small>
+    </div>
+  </section>
+  <header class="barra">
+    <a class="volver" href="https://rawproyect.xyz" aria-label="Volver a RawProyect" data-i18n="← RawProyect">← RawProyect</a>
+    <img src="assets/retablo-logo.svg" alt=""><strong>RETABLO</strong>
+    <button id="nombreProyecto" type="button" class="nombre-proyecto" data-i18n-title="Cambiar el nombre del proyecto" title="Cambiar el nombre del proyecto"></button>
+    <div class="acciones">
+      <button id="ejemplosBtn" type="button" data-i18n="Ejemplos">Ejemplos</button>
+      <button id="nuevoBtn" type="button" data-i18n="Nuevo">Nuevo</button>
+      <button id="abrirBtn" type="button" title="Ctrl+O" data-i18n="Abrir">Abrir</button>
+      <button id="guardarBtn" type="button" title="Ctrl+S" data-i18n="Guardar">Guardar</button>
+      <button id="guardarComoBtn" type="button" title="Ctrl+Mayús+S" data-i18n="Guardar como">Guardar como</button>
+      <button id="deshacerBtn" type="button" title="Ctrl+Z" data-i18n="↶ Deshacer">↶ Deshacer</button>
+      <button id="rehacerBtn" type="button" title="Ctrl+Y" data-i18n="↷ Rehacer">↷ Rehacer</button>
+    </div>
+    <label class="idioma"><span>ES / EN</span><select id="idioma" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option></select></label>
+  </header>
+  <nav id="modulos" class="modulos" aria-label="Módulos"></nav>
+  <main id="taller" class="taller">
+    <aside class="panel izquierda"><div id="panelPersonajes"></div><div id="panelModo"></div><div id="panelLista"></div></aside>
+    <section class="centro">
+      <nav id="herramientas" class="herramientas"></nav>
+      <div id="zonaLienzo" class="zona-lienzo">
+        <canvas id="lienzo" width="64" height="64"></canvas>
+        <div id="sinPersonaje" class="sin-personaje"><p data-i18n="Crea un personaje con «＋ Nuevo» o importa una hoja para empezar.">Crea un personaje con «＋ Nuevo» o importa una hoja para empezar.</p></div>
+      </div>
+      <section id="tiempo" class="tiempo"></section>
+      <footer class="pie"><span id="estado"></span><span id="posicion"></span></footer>
+    </section>
+    <aside class="panel derecha"><div id="panelPrevia"></div><div id="panelCapas"></div><div id="panelPaleta"></div><div id="panelVariantes"></div><div id="panelProps"></div></aside>
+  </main>
+  <main id="otroModulo" class="otro-modulo oculto"></main>
+  <div id="dialogo" class="velo oculto"></div>
+  <input id="archivoProyecto" type="file" accept=".json,application/json" hidden>
+  <footer class="pie-sitio" data-i18n="RETABLO · una herramienta gratuita de RawProyect">RETABLO · una herramienta gratuita de RawProyect</footer>
+  <script src="js/00_i18n.js"></script><script src="js/01_nucleo.js"></script><script src="js/02_png.js"></script><script src="js/03_proyecto.js"></script><script src="js/04_esqueleto.js"></script><script src="js/05_maniqui.js"></script><script src="js/06_plantillas.js"></script><script src="js/07_importar.js"></script><script src="js/08_exportar.js"></script><script src="js/09_operaciones.js"></script><script src="js/20_fuente.js"></script><script src="js/20_mapas.js"></script><script src="js/21_datos.js"></script><script src="js/22_exportar_juego.js"></script><script src="js/23_muestra.js"></script><script src="js/24_eventos.js"></script><script src="js/25_motor.js"></script><script src="js/26_combate.js"></script><script src="js/27_pantalla.js"></script><script src="js/29_exportar_godot.js"></script><script src="js/29_exportar_rpgmaker.js"></script><script src="js/10_app.js"></script><script src="js/11_lienzo.js"></script><script src="js/12_paneles.js"></script><script src="js/13_dialogos.js"></script><script src="js/14_autoguardado.js"></script><script src="js/30_ui_mapas.js"></script><script src="js/31_ui_datos.js"></script><script src="js/32_ui_eventos.js"></script><script src="js/33_juego.js"></script><script src="js/99_inicio.js"></script>
+</body>
+</html>

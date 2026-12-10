@@ -1,0 +1,14 @@
+{
+  "name": "retablo",
+  "version": "1.0.5",
+  "private": false,
+  "description": "Editor gratuito de juegos RPG en el navegador",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p . && node empaquetar.js",
+    "test": "node pruebas/pruebas.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

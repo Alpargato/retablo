@@ -1,0 +1,11 @@
+node_modules/
+js/
+priv/
+web/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.env
+.env.*
+Subir-GitHub.bat
